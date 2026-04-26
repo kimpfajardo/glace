@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'Open Sauce One';
+  src: url('/fonts/OpenSauceOne-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Open Sauce One';
+  src: url('/fonts/OpenSauceOne-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Space Mono';
+  src: url('/fonts/SpaceMono-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --color-text: #6a6478;
+  --color-text-h: #0a0814;
+  --color-bg: #fff;
+  --color-border: #e3e2e6;
+  --color-code-bg: #f3f2ed;
+  --color-accent: #9d3bef;
+  --color-accent-bg: rgba(157, 59, 239, 0.09);
+  --color-accent-border: rgba(157, 59, 239, 0.45);
+  --color-social-bg: rgba(243, 242, 237, 0.45);
+
+  --shadow-card:
+    rgba(0, 0, 0, 0.08) 0 10px 20px -4px, rgba(0, 0, 0, 0.04) 0 4px 8px -3px;
+
+  --font-sans: 'Open Sauce One', system-ui, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: 'Open Sauce One', system-ui, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, Consolas, monospace;
+
+  --cell-w: 80px;
+  --cell-h: 80px;
+  --cell-font-size: 40px;
+}
+
+@layer base {
+  :root {
+    font: 18px/145% var(--font-sans);
+    letter-spacing: 0.18px;
+    color-scheme: light;
+    color: var(--color-text);
+    background: transparent;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+    @media (max-width: 1024px) {
+      font-size: 16px;
+    }
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background: #dce9f3;
+  }
+
+  h1, h2 {
+    font-family: var(--font-heading);
+    font-weight: 500;
+    color: var(--color-text-h);
+  }
+
+  h1 {
+    font-size: 56px;
+    letter-spacing: -1.68px;
+    margin: 32px 0;
+    @media (max-width: 1024px) {
+      font-size: 36px;
+      margin: 20px 0;
+    }
+  }
+
+  h2 {
+    font-size: 24px;
+    line-height: 118%;
+    letter-spacing: -0.24px;
+    margin: 0 0 8px;
+    @media (max-width: 1024px) {
+      font-size: 20px;
+    }
+  }
+
+  p {
+    margin: 0;
+  }
+
+  code, .counter {
+    font-family: var(--font-mono);
+    display: inline-flex;
+    border-radius: 4px;
+    color: var(--color-text-h);
+  }
+
+  code {
+    font-size: 15px;
+    line-height: 135%;
+    padding: 4px 8px;
+    background: var(--color-code-bg);
+  }
+}

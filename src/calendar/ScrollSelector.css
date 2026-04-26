@@ -1,0 +1,78 @@
+/* ── base ── */
+
+.ss {
+  display: inline-flex;
+  cursor: ns-resize;
+  user-select: none;
+  font-family: 'Space Mono', monospace;
+  font-size: 120px;
+  font-weight: 800;
+  color: var(--color-text-h);
+  line-height: 1.1;
+}
+
+.ss__slot {
+  position: relative;
+  overflow: hidden;
+}
+
+.ss__swap {
+  position: relative;
+  display: inline-block;
+}
+
+.ss__char {
+  display: inline-block;
+}
+
+/* ── exit ── */
+
+.ss__char--exit-up {
+  animation: ss-exit-up 150ms ease forwards;
+}
+
+.ss__char--exit-down {
+  animation: ss-exit-down 150ms ease forwards;
+}
+
+/* ── enter (absolutely positioned over the exiting char) ── */
+
+.ss__char--enter-up {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  filter: blur(6px);
+  animation: ss-enter-up 150ms ease forwards;
+}
+
+.ss__char--enter-down {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  filter: blur(6px);
+  animation: ss-enter-down 150ms ease forwards;
+}
+
+/* ── keyframes ── */
+
+@keyframes ss-exit-up {
+  from { transform: translateY(0); opacity: 1; filter: blur(0); }
+  to   { transform: translateY(-110%); opacity: 0; filter: blur(6px); }
+}
+
+@keyframes ss-exit-down {
+  from { transform: translateY(0); opacity: 1; filter: blur(0); }
+  to   { transform: translateY(110%); opacity: 0; filter: blur(6px); }
+}
+
+@keyframes ss-enter-up {
+  from { transform: translateY(110%); opacity: 0; filter: blur(6px); }
+  to   { transform: translateY(0); opacity: 1; filter: blur(0); }
+}
+
+@keyframes ss-enter-down {
+  from { transform: translateY(-110%); opacity: 0; filter: blur(6px); }
+  to   { transform: translateY(0); opacity: 1; filter: blur(0); }
+}

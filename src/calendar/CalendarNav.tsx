@@ -16,16 +16,22 @@ interface CalendarNavProps {
 const CalendarNav = ({ month, year, onMonthChange, onYearChange }: CalendarNavProps) => (
   <>
     <ScrollSelector
+      label="Month"
       value={MONTHS[month]}
       onChange={v => onMonthChange(MONTHS.indexOf(v))}
       getNext={getNextMonth}
       getPrev={getPrevMonth}
+      getValueNow={v => MONTHS.indexOf(v) + 1}
+      valueMin={1}
+      valueMax={12}
     />
     <ScrollSelector
+      label="Year"
       value={String(year)}
       onChange={v => onYearChange(Number(v))}
       getNext={getNextYear}
       getPrev={getPrevYear}
+      getValueNow={Number}
     />
   </>
 )
